@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebGIS Minahasa Selatan</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Marker Cluster CSS -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-mark">GIS</div>
+
+        <div>
+            <h1>WebGIS Minahasa Selatan</h1>
+            <p>Persebaran Pendidikan dan Pariwisata</p>
+        </div>
+    </div>
+
+    <button id="printBtn" class="btn btn-light">
+        Cetak / PDF
+    </button>
+
+</header>
+
+
+<main class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-title">PENCARIAN DAN FILTER</div>
+
+        <label for="searchInput">Cari Nama Objek</label>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari sekolah atau wisata..."
+        >
+
+        <label for="categoryFilter">Kategori</label>
+
+        <select id="categoryFilter">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Pendidikan">Pendidikan</option>
+            <option value="Pariwisata">Pariwisata</option>
+        </select>
+
+        <label for="districtFilter">Kecamatan</label>
+
+        <select id="districtFilter">
+            <option value="Semua">Semua Kecamatan</option>
+        </select>
+
+        <label for="subFilter">Subkategori</label>
+
+        <select id="subFilter">
+            <option value="Semua">Semua Subkategori</option>
+        </select>
+
+        <button id="resetBtn" class="btn btn-outline full">
+            Reset Filter
+        </button>
+
+        <hr>
+
+        <!-- PETA TEMATIK -->
+
+        <div class="side-title">PETA TEMATIK KECAMATAN</div>
+
+        <label for="themeSelect">Tema Peta</label>
+
+        <select id="themeSelect">
+            <option value="total">Total Objek</option>
+            <option value="Pendidikan">Pendidikan</option>
+            <option value="Pariwisata">Pariwisata</option>
+        </select>
+
+        <div id="themeLegend" class="result-box">
+            Warna menunjukkan jumlah objek pada setiap kecamatan.
+        </div>
+
+        <hr>
+
+        <!-- ANALISIS BUFFER -->
+
+        <div class="side-title">ANALISIS SPASIAL</div>
+
+        <label for="bufferRadius">Radius Buffer (Meter)</label>
+
+        <input
+            type="number"
+            id="bufferRadius"
+            value="1000"
+            min="100"
+            max="50000"
+        >
+
+        <button id="bufferBtn" class="btn btn-primary full">
+            Aktifkan Analisis Buffer
+        </button>
+
+        <p id="analysisHint" class="hint">
+            Klik marker untuk memilih lokasi analisis.
+        </p>
+
+        <label for="distanceSelect">
+            Pilih Objek Tujuan
+        </label>
+
+        <select id="distanceSelect">
+            <option value="">Pilih objek tujuan</option>
+        </select>
+
+        <div id="distanceResult" class="result-box">
+            Pilih lokasi asal dan tujuan untuk menghitung jarak.
+        </div>
+
+        <button id="clearAnalysisBtn" class="btn btn-outline full">
+            Hapus Analisis
+        </button>
+
+        <hr>
+
+        <!-- EXPORT -->
+
+        <div class="side-title">EXPORT LAPORAN</div>
+
+        <button id="exportCsvBtn" class="btn btn-outline full">
+            Export Data CSV
+        </button>
+
+        <button id="exportStatsBtn" class="btn btn-outline full">
+            Export Statistik Kecamatan
+        </button>
+
+        <button id="exportGeoBtn" class="btn btn-outline full">
+            Export GeoJSON
+        </button>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+
+    <section class="content">
+
+        <section class="welcome">
+
+            <div>
+                <span class="eyebrow">
+                    SISTEM INFORMASI GEOGRAFIS
+                </span>
+
+                <h2>Dashboard Persebaran Lokasi</h2>
+
+                <p>
+                    Eksplorasi persebaran fasilitas pendidikan
+                    dan objek pariwisata Kabupaten Minahasa Selatan.
+                </p>
+            </div>
+
+            <div class="live-pill">
+                <span></span>
+                Data GeoJSON
+            </div>
+
+        </section>
+
+
+        <!-- STATISTIK -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>Total Objek</span>
+                <strong id="totalData">0</strong>
+                <small>Seluruh objek terpetakan</small>
+            </article>
+
+            <article class="stat-card blue">
+                <span>Pendidikan</span>
+                <strong id="totalPendidikan">0</strong>
+                <small>Fasilitas pendidikan</small>
+            </article>
+
+            <article class="stat-card orange">
+                <span>Pariwisata</span>
+                <strong id="totalPariwisata">0</strong>
+                <small>Objek pariwisata</small>
+            </article>
+
+            <article class="stat-card purple">
+                <span>Kecamatan</span>
+                <strong id="totalKecamatan">0</strong>
+                <small>Wilayah kecamatan</small>
+            </article>
+
+        </section>
+
+
+        <!-- GRAFIK -->
+
+        <section class="charts-grid">
+
+            <article class="panel chart-panel">
+                <h3>Komposisi Kategori</h3>
+                <canvas id="categoryChart"></canvas>
+            </article>
+
+            <article class="panel chart-panel">
+                <h3>Jumlah Objek per Kecamatan</h3>
+                <canvas id="districtChart"></canvas>
+            </article>
+
+        </section>
+
+
+        <!-- PETA -->
+
+        <section class="panel map-panel">
+
+            <div class="map-head">
+
+                <div>
+                    <h3>Peta Interaktif</h3>
+                    <p id="mapInfo">Memuat data peta...</p>
+                </div>
+
+                <div class="map-actions">
+
+                    <span class="legend-chip">
+                        <i class="dot blue-dot"></i>
+                        Pendidikan
+                    </span>
+
+                    <span class="legend-chip">
+                        <i class="dot orange-dot"></i>
+                        Pariwisata
+                    </span>
+
+                    <button id="homeBtn" class="btn btn-outline">
+                        Tampilan Awal
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="map"></div>
+
+        </section>
+
+
+        <!-- TABEL DATA -->
+
+        <section class="panel table-panel">
+
+            <div class="table-head">
+
+                <div>
+                    <h3>Daftar Objek</h3>
+                    <p id="tableInfo">Data lokasi</p>
+                </div>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Nama Objek</th>
+                            <th>Kategori</th>
+                            <th>Lokasi</th>
+                            <th>Kecamatan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="objectTable">
+                        <tr>
+                            <td colspan="5">Memuat data...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            WebGIS Kabupaten Minahasa Selatan
+            <br>
+            Sumber Data: Dataset GeoJSON Proyek
+            <br>
+            Basemap © OpenStreetMap Contributors
+        </footer>
+
+    </section>
+
+</main>
+
+
+<!-- LEAFLET JS -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- MARKER CLUSTER -->
+
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<!-- TURF JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
+<!-- CHART JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<!-- JAVASCRIPT UTAMA -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

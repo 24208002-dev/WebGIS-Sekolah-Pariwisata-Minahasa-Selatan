@@ -1,0 +1,594 @@
+
+/* =================================
+   WEBGIS MINAHASA SELATAN
+   MODERN DASHBOARD DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6f8;
+    color: #172b3a;
+}
+
+/* HEADER */
+
+.topbar {
+    min-height: 78px;
+    background: #123d35;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 28px;
+    box-shadow: 0 3px 14px #173b3022;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-mark {
+    background: #d7f36a;
+    color: #183b30;
+    font-weight: 900;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.brand h1 {
+    font-size: 18px;
+}
+
+.brand p {
+    margin-top: 4px;
+    color: #c4d8d1;
+    font-size: 12px;
+}
+
+/* LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: calc(100vh - 78px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: white;
+    padding: 22px 18px;
+    border-right: 1px solid #e1e9e6;
+}
+
+.side-title {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+    color: #678078;
+    margin: 3px 0 14px;
+}
+
+.sidebar label {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    margin: 13px 0 6px;
+}
+
+.sidebar input,
+.sidebar select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce5e1;
+    border-radius: 8px;
+    background: white;
+    color: #263c35;
+    outline-color: #3d8c72;
+}
+
+.sidebar hr {
+    border: 0;
+    border-top: 1px solid #edf1ef;
+    margin: 20px 0;
+}
+
+.hint {
+    font-size: 11px;
+    color: #71817b;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* BUTTON */
+
+.btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background: #176b55;
+    color: white;
+}
+
+.btn-light {
+    background: #e4f0d0;
+    color: #234a3b;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid #d5e1dc;
+    color: #31564a;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.full {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* MAIN CONTENT */
+
+.content {
+    padding: 24px;
+    min-width: 0;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #588575;
+    font-weight: 800;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin: 6px 0;
+}
+
+.welcome p {
+    color: #778780;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.live-pill {
+    background: #e7f3ed;
+    color: #277252;
+    border-radius: 20px;
+    padding: 9px 13px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.live-pill span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38a56f;
+    margin-right: 6px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 15px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    border: 1px solid #e7eeeb;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px #183b3008;
+}
+
+.stat-card {
+    padding: 17px;
+}
+
+.stat-card span {
+    display: block;
+    color: #71817b;
+    font-size: 11px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 29px;
+    margin: 8px 0;
+    color: #176b55;
+}
+
+.stat-card small {
+    font-size: 10px;
+    color: #98a59f;
+}
+
+.stat-card.blue strong {
+    color: #2874c8;
+}
+
+.stat-card.orange strong {
+    color: #e47b27;
+}
+
+.stat-card.purple strong {
+    color: #8563b8;
+}
+
+/* CHART */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.panel {
+    padding: 17px;
+    margin-bottom: 15px;
+}
+
+.panel h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.chart-panel {
+    height: 230px;
+}
+
+.chart-panel canvas {
+    max-height: 165px;
+}
+
+/* MAP */
+
+.map-head,
+.table-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.map-head p,
+.table-head p {
+    margin-top: 5px;
+    color: #778780;
+    font-size: 12px;
+}
+
+.map-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.legend-chip {
+    font-size: 11px;
+    color: #61716a;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.blue-dot {
+    background: #2874c8;
+}
+
+.orange-dot {
+    background: #ed8732;
+}
+
+#map {
+    height: 570px;
+    width: 100%;
+    border-radius: 9px;
+    border: 1px solid #e0e8e4;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 11px 9px;
+    border-bottom: 1px solid #edf1ef;
+}
+
+th {
+    color: #71817b;
+    background: #f8faf9;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.tag {
+    padding: 4px 7px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tag.pendidikan {
+    background: #e7f0ff;
+    color: #2465b1;
+}
+
+.tag.pariwisata {
+    background: #fff0e2;
+    color: #b85d13;
+}
+
+.table-action {
+    border: 0;
+    background: #eaf3ef;
+    color: #176b55;
+    border-radius: 6px;
+    padding: 6px 9px;
+    cursor: pointer;
+}
+
+/* ANALYSIS */
+
+.result-box {
+    font-size: 11px;
+    color: #47645a;
+    background: #f2f7f4;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* MARKER */
+
+.custom-marker {
+    width: 13px;
+    height: 13px;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px #0008;
+}
+
+.marker-pendidikan {
+    background: #2874c8;
+}
+
+.marker-pariwisata {
+    background: #ed8732;
+}
+
+.leaflet-tooltip.object-label {
+    background: white;
+    border: 1px solid #dce5e1;
+    border-radius: 5px;
+    padding: 3px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 1px 4px #0002;
+}
+
+.label-pendidikan {
+    color: #2465b1;
+    border-left: 3px solid #2874c8;
+}
+
+.label-pariwisata {
+    color: #b85d13;
+    border-left: 3px solid #ed8732;
+}
+
+.leaflet-tooltip.object-label:before {
+    display: none;
+}
+
+/* CLUSTER */
+
+.cluster-small,
+.cluster-medium,
+.cluster-large {
+    background: #176b5577;
+    border-radius: 50%;
+    color: white;
+    text-align: center;
+    font-weight: 800;
+}
+
+.cluster-small div,
+.cluster-medium div,
+.cluster-large div {
+    background: #176b55;
+    border: 3px solid #ffffffaa;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    line-height: 28px;
+}
+
+.cluster-medium div {
+    background: #2874c8;
+    width: 40px;
+    height: 40px;
+    line-height: 34px;
+}
+
+.cluster-large div {
+    background: #e47b27;
+    width: 46px;
+    height: 46px;
+    line-height: 40px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #8a9992;
+    font-size: 11px;
+    padding: 12px;
+    line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+
+    .layout {
+        grid-template-columns: 240px 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 720px) {
+
+    .topbar {
+        padding: 14px;
+        min-height: 72px;
+    }
+
+    .brand h1 {
+        font-size: 14px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #e1e9e6;
+    }
+
+    .content {
+        padding: 14px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-panel {
+        height: 220px;
+    }
+
+    .map-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #map {
+        height: 440px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+
+    .map-actions {
+        gap: 8px;
+    }
+
+}
+
+@media print {
+
+    .sidebar,
+    .topbar button,
+    .map-actions button,
+    .table-action {
+        display: none !important;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    #map {
+        height: 500px;
+    }
+
+    body {
+        background: white;
+    }
+
+}
