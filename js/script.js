@@ -96,9 +96,7 @@ L.control.layers(
         "Batas Kecamatan": boundaryKec,
         "Peta Tematik Kecamatan": districtLayer
     },
-    {
-        collapsed: true
-    }
+    { collapsed: true }
 ).addTo(map);
 
 
@@ -211,9 +209,8 @@ function districtName(properties) {
 /* 11. KOORDINAT */
 
 function getCoordinates(feature) {
-    if (!feature.geometry) return null;
-
-    if (feature.geometry.type !== "Point") return null;
+    if (!feature.geometry ||
+        feature.geometry.type !== "Point") return null;
 
     const coordinates = feature.geometry.coordinates;
 
@@ -278,7 +275,7 @@ function buildDistrictStats() {
 }
 
 
-/* 14. STYLE PETA TEMATIK */
+/* 14. STYLE TEMATIK */
 
 function districtStyle(feature) {
     const name = districtName(feature.properties);
@@ -313,7 +310,7 @@ function districtStyle(feature) {
 }
 
 
-/* 15. POPUP INFORMASI OBJEK */
+/* 15. POPUP INFORMASI */
 
 function createMarker(feature) {
     const properties = feature.properties || {};
@@ -329,10 +326,7 @@ function createMarker(feature) {
     ]);
 
     const location = getProperty(properties, [
-        "Desa_Kecam",
-        "DESA_KEL",
-        "Desa",
-        "Kelurahan"
+        "Desa_Kecam", "DESA_KEL", "Desa", "Kelurahan"
     ]);
 
     const district = districtFrom(feature);
@@ -355,17 +349,14 @@ function createMarker(feature) {
 
     marker.featureData = feature;
 
-    marker.bindTooltip(
-        escapeHTML(name),
-        {
-            permanent: true,
-            direction: "right",
-            offset: [7, 0],
-            className: category === "Pendidikan"
-                ? "object-label label-pendidikan"
-                : "object-label label-pariwisata"
-        }
-    );
+    marker.bindTooltip(escapeHTML(name), {
+        permanent: true,
+        direction: "right",
+        offset: [7, 0],
+        className: category === "Pendidikan"
+            ? "object-label label-pendidikan"
+            : "object-label label-pariwisata"
+    });
 
     marker.bindPopup(`
         <div class="object-popup">
@@ -471,11 +462,18 @@ function applyFilters() {
         ])).toLowerCase();
 
         return (
-            (!keyword || name.includes(keyword) || address.includes(keyword)) &&
-            (selectedCategory === "Semua" || category === selectedCategory) &&
+            (!keyword ||
+                name.includes(keyword) ||
+                address.includes(keyword)) &&
+
+            (selectedCategory === "Semua" ||
+                category === selectedCategory) &&
+
             (selectedDistrict === "Semua" ||
                 normalizeDistrict(district) === selectedDistrict) &&
-            (selectedSub === "Semua" || subcategory === selectedSub)
+
+            (selectedSub === "Semua" ||
+                subcategory === selectedSub)
         );
     });
 
@@ -487,7 +485,7 @@ function applyFilters() {
 }
 
 
-/* 17. MENAMPILKAN MARKER */
+/* 17. MARKER */
 
 function renderMarkers() {
     cluster.clearLayers();
@@ -499,7 +497,7 @@ function renderMarkers() {
 }
 
 
-/* 18. TABEL OBJEK */
+/* 18. TABEL */
 
 function renderTable() {
     const body = $("objectTable");
@@ -508,9 +506,8 @@ function renderTable() {
         `${filtered.length} objek sesuai filter`;
 
     if (!filtered.length) {
-        body.innerHTML = `
-            <tr><td colspan="5">Tidak ada data yang cocok.</td></tr>
-        `;
+        body.innerHTML =
+            '<tr><td colspan="5">Tidak ada data yang cocok.</td></tr>';
         return;
     }
 
@@ -610,7 +607,8 @@ function updateStatistics() {
     $("totalData").textContent = features.length;
     $("totalPendidikan").textContent = education;
     $("totalPariwisata").textContent = tourism;
-    $("totalKecamatan").textContent = Object.keys(districtStats).length;
+    $("totalKecamatan").textContent =
+        Object.keys(districtStats).length;
 }
 
 
@@ -631,6 +629,7 @@ function updateCharts() {
 
     charts.category = new Chart($("categoryChart"), {
         type: "doughnut",
+
         data: {
             labels: ["Pendidikan", "Pariwisata"],
             datasets: [{
@@ -639,13 +638,12 @@ function updateCharts() {
                 borderWidth: 0
             }]
         },
+
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {
-                    position: "bottom"
-                }
+                legend: { position: "bottom" }
             }
         }
     });
@@ -656,6 +654,7 @@ function updateCharts() {
 
     charts.district = new Chart($("districtChart"), {
         type: "bar",
+
         data: {
             labels: topDistricts.map(item => item.name),
             datasets: [{
@@ -665,13 +664,16 @@ function updateCharts() {
                 borderRadius: 5
             }]
         },
+
         options: {
             indexAxis: "y",
             responsive: true,
             maintainAspectRatio: false,
+
             plugins: {
                 legend: { display: false }
             },
+
             scales: {
                 x: {
                     beginAtZero: true,
@@ -687,6 +689,7 @@ function updateCharts() {
 
 function updateThematicMap() {
     themeMode = $("themeSelect").value;
+
     districtLayer.setStyle(districtStyle);
 
     $("themeLegend").textContent =
@@ -714,7 +717,10 @@ function createBuffer(feature) {
 
     if (bufferLayer) map.removeLayer(bufferLayer);
 
-    const point = turf.point([coordinates[1], coordinates[0]]);
+    const point = turf.point([
+        coordinates[1],
+        coordinates[0]
+    ]);
 
     const circle = turf.buffer(point, radius / 1000, {
         units: "kilometers",
@@ -747,7 +753,7 @@ function createBuffer(feature) {
 }
 
 
-/* 24. PILIHAN OBJEK JARAK */
+/* 24. PILIHAN JARAK */
 
 function updateDistanceOptions() {
     const select = $("distanceSelect");
@@ -766,7 +772,7 @@ function updateDistanceOptions() {
 }
 
 
-/* 25. MENGHITUNG JARAK */
+/* 25. HITUNG JARAK */
 
 function calculateDistance() {
     if (!selectedFeature) {
@@ -779,7 +785,8 @@ function calculateDistance() {
     if (selectedIndex === "") return;
 
     if (!window.turf) {
-        $("distanceResult").textContent = "Turf.js belum tersedia.";
+        $("distanceResult").textContent =
+            "Turf.js belum tersedia.";
         return;
     }
 
@@ -791,8 +798,14 @@ function calculateDistance() {
     if (!originCoordinates || !targetCoordinates) return;
 
     const distance = turf.distance(
-        turf.point([originCoordinates[1], originCoordinates[0]]),
-        turf.point([targetCoordinates[1], targetCoordinates[0]]),
+        turf.point([
+            originCoordinates[1],
+            originCoordinates[0]
+        ]),
+        turf.point([
+            targetCoordinates[1],
+            targetCoordinates[0]
+        ]),
         { units: "kilometers" }
     );
 
@@ -951,7 +964,8 @@ function exportGeoJSON() {
 
 async function loadData() {
     try {
-        $("mapInfo").textContent = "Sedang memuat GeoJSON...";
+        $("mapInfo").textContent =
+            "Sedang memuat GeoJSON...";
 
         const responses = await Promise.all([
             fetch("./data/sekolah_pariwisata.geojson"),
@@ -1018,13 +1032,12 @@ async function loadData() {
 
         console.log("GeoJSON berhasil dimuat.");
         console.log("Jumlah objek:", features.length);
-        console.log("Statistik kecamatan:", districtStats);
 
     } catch (error) {
         console.error("Kesalahan:", error);
 
         $("mapInfo").textContent =
-            "Gagal memuat GeoJSON. Periksa folder data dan jalankan melalui Live Server.";
+            "Gagal memuat GeoJSON. Periksa folder data dan nama file.";
     }
 }
 
@@ -1090,7 +1103,7 @@ document.querySelectorAll("[data-radius]").forEach(button => {
 });
 
 
-/* 38. EVENT JARAK */
+/* 38. JARAK */
 
 $("distanceSelect").addEventListener(
     "change",
@@ -1121,114 +1134,151 @@ $("printBtn").addEventListener("click", function() {
 
 
 /* =========================================
-   42. FULLSCREEN PETA
+   42. FULLSCREEN WEBGIS
 ========================================= */
 
 const fullscreenBtn = $("fullscreenBtn");
 const mapPanel = $("mapPanel");
 
-function updateFullscreenButton() {
-    const active =
+function isMapFullscreen() {
+    return (
         document.fullscreenElement === mapPanel ||
-        fallbackFullscreen;
+        fallbackFullscreen
+    );
+}
 
-    fullscreenBtn.innerHTML = active
+function updateFullscreenButton() {
+    fullscreenBtn.innerHTML = isMapFullscreen()
         ? "✕ Keluar Full Screen"
         : "⛶ Full Screen";
 
     setTimeout(() => {
-        map.invalidateSize();
-    }, 250);
+        map.invalidateSize(true);
+    }, 300);
 }
 
-async function enterFullscreen() {
-    try {
-        if (mapPanel.requestFullscreen) {
-            await mapPanel.requestFullscreen();
+
+/* MODE ALTERNATIF */
+
+function enableFallbackFullscreen() {
+    fallbackFullscreen = true;
+
+    mapPanel.classList.add("map-fullscreen-fallback");
+    document.body.classList.add("map-lock");
+
+    updateFullscreenButton();
+}
+
+function disableFallbackFullscreen() {
+    fallbackFullscreen = false;
+
+    mapPanel.classList.remove("map-fullscreen-fallback");
+    document.body.classList.remove("map-lock");
+
+    updateFullscreenButton();
+}
+
+
+/* MASUK / KELUAR FULLSCREEN */
+
+fullscreenBtn.addEventListener("click", function() {
+
+    if (isMapFullscreen()) {
+
+        if (document.fullscreenElement === mapPanel) {
+
+            document.exitFullscreen().catch(error => {
+                console.error("Gagal keluar fullscreen:", error);
+                enableFallbackFullscreen();
+            });
+
         } else {
-            throw new Error("Fullscreen tidak tersedia");
+            disableFallbackFullscreen();
         }
 
-    } catch (error) {
-        fallbackFullscreen = true;
-
-        mapPanel.classList.add(
-            "map-fullscreen-fallback"
-        );
-
-        document.body.classList.add("map-lock");
-
-        updateFullscreenButton();
+        return;
     }
-}
 
-async function exitFullscreen() {
-    if (document.fullscreenElement === mapPanel) {
-        await document.exitFullscreen();
+    if (
+        document.fullscreenEnabled &&
+        typeof mapPanel.requestFullscreen === "function"
+    ) {
+
+        // Pemanggilan langsung dari klik pengguna
+        mapPanel.requestFullscreen()
+            .then(() => {
+                updateFullscreenButton();
+            })
+            .catch(error => {
+                console.warn(
+                    "Fullscreen API tidak diizinkan:",
+                    error
+                );
+
+                enableFallbackFullscreen();
+            });
+
     } else {
-        fallbackFullscreen = false;
 
-        mapPanel.classList.remove(
-            "map-fullscreen-fallback"
-        );
-
-        document.body.classList.remove("map-lock");
-
-        updateFullscreenButton();
-    }
-}
-
-fullscreenBtn.addEventListener("click", async function() {
-    const active =
-        document.fullscreenElement === mapPanel ||
-        fallbackFullscreen;
-
-    if (active) {
-        await exitFullscreen();
-    } else {
-        await enterFullscreen();
+        enableFallbackFullscreen();
     }
 });
 
 
-/* 43. SINKRONISASI FULLSCREEN */
+/* SINKRONISASI BROWSER */
 
 document.addEventListener("fullscreenchange", function() {
+
     if (document.fullscreenElement !== mapPanel) {
-        fallbackFullscreen = false;
 
-        mapPanel.classList.remove(
-            "map-fullscreen-fallback"
-        );
+        if (!fallbackFullscreen) {
+            mapPanel.classList.remove(
+                "map-fullscreen-fallback"
+            );
 
-        document.body.classList.remove("map-lock");
+            document.body.classList.remove("map-lock");
+        }
     }
 
     updateFullscreenButton();
 });
 
 
-/* 44. TOMBOL ESC UNTUK KELUAR */
+/* PENANGANAN ERROR */
+
+document.addEventListener("fullscreenerror", function() {
+    enableFallbackFullscreen();
+});
+
+
+/* KELUAR DENGAN ESC */
 
 document.addEventListener("keydown", function(event) {
+
     if (
         event.key === "Escape" &&
         fallbackFullscreen
     ) {
-        exitFullscreen();
+        disableFallbackFullscreen();
     }
 });
 
 
-/* 45. UPDATE UKURAN PETA */
+/* UKURAN PETA */
 
 window.addEventListener("resize", function() {
     setTimeout(() => {
-        map.invalidateSize();
-    }, 250);
+        map.invalidateSize(true);
+    }, 300);
+});
+
+window.addEventListener("orientationchange", function() {
+    setTimeout(() => {
+        map.invalidateSize(true);
+    }, 500);
 });
 
 
-/* 46. MULAI APLIKASI */
+/* 43. MULAI APLIKASI */
 
 loadData();
