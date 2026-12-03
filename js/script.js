@@ -1,7 +1,6 @@
 
 /* =========================================
    WEBGIS MINAHASA SELATAN
-   JAVASCRIPT UTAMA
 ========================================= */
 
 /* 1. INISIALISASI PETA */
@@ -17,20 +16,19 @@ const osm = L.tileLayer(
 ).addTo(map);
 
 
-/* 2. VARIABEL GLOBAL */
+/* 2. VARIABEL */
 
 let features = [];
 let filtered = [];
 let selectedFeature = null;
-
 let bufferLayer = null;
 let distanceLine = null;
 let bufferMode = false;
-
 let charts = {};
 let districtStats = {};
 let themeMode = "total";
 let originalBounds = null;
+let fallbackFullscreen = false;
 
 
 /* 3. MARKER CLUSTER */
@@ -45,7 +43,7 @@ const cluster = L.markerClusterGroup({
 map.addLayer(cluster);
 
 
-/* 4. LAYER BATAS ADMINISTRASI */
+/* 4. LAYER BATAS */
 
 const boundaryKab = L.geoJSON(null, {
     style: {
@@ -163,10 +161,7 @@ function getCategory(feature) {
 
 function getObjectName(feature) {
     return getProperty(feature.properties, [
-        "Nama",
-        "NAMA",
-        "NAMA_OBJ",
-        "NAMOBJ"
+        "Nama", "NAMA", "NAMA_OBJ", "NAMOBJ"
     ]) || "Tanpa Nama";
 }
 
@@ -208,9 +203,7 @@ function districtFrom(feature) {
 
 function districtName(properties) {
     return getProperty(properties, [
-        "WADMKC",
-        "NAMOBJ",
-        "name"
+        "WADMKC", "NAMOBJ", "name"
     ]) || "Tidak Diketahui";
 }
 
@@ -220,15 +213,11 @@ function districtName(properties) {
 function getCoordinates(feature) {
     if (!feature.geometry) return null;
 
-    if (feature.geometry.type !== "Point") {
-        return null;
-    }
+    if (feature.geometry.type !== "Point") return null;
 
     const coordinates = feature.geometry.coordinates;
 
-    if (!coordinates || coordinates.length < 2) {
-        return null;
-    }
+    if (!coordinates || coordinates.length < 2) return null;
 
     const longitude = Number(coordinates[0]);
     const latitude = Number(coordinates[1]);
@@ -246,7 +235,7 @@ function getCoordinates(feature) {
 }
 
 
-/* 12. SIMBOL MARKER */
+/* 12. ICON MARKER */
 
 function markerIcon(category) {
     const className = category === "Pendidikan"
@@ -289,7 +278,7 @@ function buildDistrictStats() {
 }
 
 
-/* 14. WARNA PETA TEMATIK */
+/* 14. STYLE PETA TEMATIK */
 
 function districtStyle(feature) {
     const name = districtName(feature.properties);
@@ -324,7 +313,7 @@ function districtStyle(feature) {
 }
 
 
-/* 15. INFORMASI SETIAP OBJEK */
+/* 15. POPUP INFORMASI OBJEK */
 
 function createMarker(feature) {
     const properties = feature.properties || {};
@@ -336,8 +325,7 @@ function createMarker(feature) {
     const name = getObjectName(feature);
 
     const address = getProperty(properties, [
-        "Alamat",
-        "ALAMAT"
+        "Alamat", "ALAMAT"
     ]);
 
     const location = getProperty(properties, [
@@ -350,15 +338,11 @@ function createMarker(feature) {
     const district = districtFrom(feature);
 
     const subcategory = getProperty(properties, [
-        "SUB_KAT",
-        "Subkategori",
-        "Sub_Kat"
+        "SUB_KAT", "Subkategori", "Sub_Kat"
     ]);
 
     const source = getProperty(properties, [
-        "Sumber_Dat",
-        "Sumber_Data",
-        "Sumber"
+        "Sumber_Dat", "Sumber_Data", "Sumber"
     ]);
 
     const description = category === "Pendidikan"
@@ -479,14 +463,11 @@ function applyFilters() {
         const district = districtFrom(feature);
 
         const subcategory = String(getProperty(properties, [
-            "SUB_KAT",
-            "Subkategori",
-            "Sub_Kat"
+            "SUB_KAT", "Subkategori", "Sub_Kat"
         ]));
 
         const address = String(getProperty(properties, [
-            "Alamat",
-            "Desa_Kecam"
+            "Alamat", "Desa_Kecam"
         ])).toLowerCase();
 
         return (
@@ -506,7 +487,7 @@ function applyFilters() {
 }
 
 
-/* 17. MARKER */
+/* 17. MENAMPILKAN MARKER */
 
 function renderMarkers() {
     cluster.clearLayers();
@@ -548,8 +529,7 @@ function renderTable() {
 
                 <td>
                     ${escapeHTML(getProperty(feature.properties, [
-                        "Desa_Kecam",
-                        "Alamat"
+                        "Desa_Kecam", "Alamat"
                     ]) || "-")}
                 </td>
 
@@ -690,16 +670,12 @@ function updateCharts() {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {
-                    display: false
-                }
+                legend: { display: false }
             },
             scales: {
                 x: {
                     beginAtZero: true,
-                    ticks: {
-                        precision: 0
-                    }
+                    ticks: { precision: 0 }
                 }
             }
         }
@@ -711,7 +687,6 @@ function updateCharts() {
 
 function updateThematicMap() {
     themeMode = $("themeSelect").value;
-
     districtLayer.setStyle(districtStyle);
 
     $("themeLegend").textContent =
@@ -777,7 +752,8 @@ function createBuffer(feature) {
 function updateDistanceOptions() {
     const select = $("distanceSelect");
 
-    select.innerHTML = '<option value="">Pilih objek tujuan</option>';
+    select.innerHTML =
+        '<option value="">Pilih objek tujuan</option>';
 
     features.forEach((feature, index) => {
         if (feature === selectedFeature) return;
@@ -854,9 +830,13 @@ function clearAnalysis() {
     }
 
     bufferMode = false;
-    $("bufferBtn").textContent = "Aktifkan Analisis Buffer";
 
-    $("analysisHint").textContent = "Analisis telah dibersihkan.";
+    $("bufferBtn").textContent =
+        "Aktifkan Analisis Buffer";
+
+    $("analysisHint").textContent =
+        "Analisis telah dibersihkan.";
+
     $("distanceResult").textContent =
         "Pilih lokasi asal dan tujuan untuk menghitung jarak.";
 }
@@ -877,7 +857,7 @@ function downloadFile(filename, content, type) {
     link.download = filename;
     link.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 
@@ -932,7 +912,9 @@ function exportStatistics() {
         Pariwisata: item.Pariwisata
     }));
 
-    const headers = ["Kecamatan", "Total", "Pendidikan", "Pariwisata"];
+    const headers = [
+        "Kecamatan", "Total", "Pendidikan", "Pariwisata"
+    ];
 
     const csv = [
         headers.join(","),
@@ -965,7 +947,7 @@ function exportGeoJSON() {
 }
 
 
-/* 31. MEMUAT GEOJSON */
+/* 31. MEMUAT DATA GEOJSON */
 
 async function loadData() {
     try {
@@ -979,7 +961,9 @@ async function loadData() {
 
         responses.forEach(response => {
             if (!response.ok) {
-                throw new Error(`File tidak ditemukan: ${response.url}`);
+                throw new Error(
+                    `File tidak ditemukan: ${response.url}`
+                );
             }
         });
 
@@ -998,7 +982,6 @@ async function loadData() {
             throw new Error("Struktur GeoJSON objek tidak valid.");
         }
 
-        // Data yang digunakan untuk marker dan statistik
         features = pointData.features.filter(feature =>
             getCategory(feature) !== "" &&
             getCoordinates(feature) !== null
@@ -1009,16 +992,13 @@ async function loadData() {
         updateStatistics();
         updateCharts();
 
-        // Layer batas administrasi
         boundaryKab.addData(kabupatenData);
         boundaryKec.addData(kecamatanData);
         districtLayer.addData(kecamatanData);
 
-        // Menampilkan data
         filtered = [...features];
         applyFilters();
 
-        // Tampilan awal peta
         const bounds = boundaryKab.getBounds();
 
         if (bounds.isValid()) {
@@ -1101,7 +1081,7 @@ $("bufferBtn").addEventListener("click", function() {
 });
 
 
-/* 37. PILIHAN RADIUS CEPAT */
+/* 37. RADIUS BUFFER */
 
 document.querySelectorAll("[data-radius]").forEach(button => {
     button.addEventListener("click", function() {
@@ -1140,6 +1120,115 @@ $("printBtn").addEventListener("click", function() {
 });
 
 
-/* 42. MULAI APLIKASI */
+/* =========================================
+   42. FULLSCREEN PETA
+========================================= */
+
+const fullscreenBtn = $("fullscreenBtn");
+const mapPanel = $("mapPanel");
+
+function updateFullscreenButton() {
+    const active =
+        document.fullscreenElement === mapPanel ||
+        fallbackFullscreen;
+
+    fullscreenBtn.innerHTML = active
+        ? "✕ Keluar Full Screen"
+        : "⛶ Full Screen";
+
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 250);
+}
+
+async function enterFullscreen() {
+    try {
+        if (mapPanel.requestFullscreen) {
+            await mapPanel.requestFullscreen();
+        } else {
+            throw new Error("Fullscreen tidak tersedia");
+        }
+
+    } catch (error) {
+        fallbackFullscreen = true;
+
+        mapPanel.classList.add(
+            "map-fullscreen-fallback"
+        );
+
+        document.body.classList.add("map-lock");
+
+        updateFullscreenButton();
+    }
+}
+
+async function exitFullscreen() {
+    if (document.fullscreenElement === mapPanel) {
+        await document.exitFullscreen();
+    } else {
+        fallbackFullscreen = false;
+
+        mapPanel.classList.remove(
+            "map-fullscreen-fallback"
+        );
+
+        document.body.classList.remove("map-lock");
+
+        updateFullscreenButton();
+    }
+}
+
+fullscreenBtn.addEventListener("click", async function() {
+    const active =
+        document.fullscreenElement === mapPanel ||
+        fallbackFullscreen;
+
+    if (active) {
+        await exitFullscreen();
+    } else {
+        await enterFullscreen();
+    }
+});
+
+
+/* 43. SINKRONISASI FULLSCREEN */
+
+document.addEventListener("fullscreenchange", function() {
+    if (document.fullscreenElement !== mapPanel) {
+        fallbackFullscreen = false;
+
+        mapPanel.classList.remove(
+            "map-fullscreen-fallback"
+        );
+
+        document.body.classList.remove("map-lock");
+    }
+
+    updateFullscreenButton();
+});
+
+
+/* 44. TOMBOL ESC UNTUK KELUAR */
+
+document.addEventListener("keydown", function(event) {
+    if (
+        event.key === "Escape" &&
+        fallbackFullscreen
+    ) {
+        exitFullscreen();
+    }
+});
+
+
+/* 45. UPDATE UKURAN PETA */
+
+window.addEventListener("resize", function() {
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 250);
+});
+
+
+/* 46. MULAI APLIKASI */
 
 loadData();
