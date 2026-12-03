@@ -4,31 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WebGIS persebaran pendidikan dan pariwisata Kabupaten Minahasa Selatan">
 
     <title>WebGIS Minahasa Selatan</title>
 
-    <!-- Leaflet CSS -->
+    <!-- Leaflet -->
     <link rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <!-- Marker Cluster CSS -->
+    <!-- Marker Cluster -->
     <link rel="stylesheet"
     href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 
     <link rel="stylesheet"
     href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 
-    <!-- CSS Utama -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
 <header class="topbar">
-
     <div class="brand">
         <div class="brand-mark">GIS</div>
-
         <div>
             <h1>WebGIS Minahasa Selatan</h1>
             <p>Persebaran Pendidikan dan Pariwisata</p>
@@ -38,9 +37,7 @@
     <button id="printBtn" class="btn btn-light">
         Cetak / PDF
     </button>
-
 </header>
-
 
 <main class="layout">
 
@@ -50,15 +47,10 @@
         <div class="side-title">PENCARIAN DAN FILTER</div>
 
         <label for="searchInput">Cari Nama Objek</label>
-
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Cari sekolah atau wisata..."
-        >
+        <input type="search" id="searchInput"
+            placeholder="Cari sekolah atau wisata...">
 
         <label for="categoryFilter">Kategori</label>
-
         <select id="categoryFilter">
             <option value="Semua">Semua Kategori</option>
             <option value="Pendidikan">Pendidikan</option>
@@ -66,13 +58,11 @@
         </select>
 
         <label for="districtFilter">Kecamatan</label>
-
         <select id="districtFilter">
             <option value="Semua">Semua Kecamatan</option>
         </select>
 
         <label for="subFilter">Subkategori</label>
-
         <select id="subFilter">
             <option value="Semua">Semua Subkategori</option>
         </select>
@@ -83,12 +73,9 @@
 
         <hr>
 
-        <!-- PETA TEMATIK -->
-
         <div class="side-title">PETA TEMATIK KECAMATAN</div>
 
         <label for="themeSelect">Tema Peta</label>
-
         <select id="themeSelect">
             <option value="total">Total Objek</option>
             <option value="Pendidikan">Pendidikan</option>
@@ -101,19 +88,17 @@
 
         <hr>
 
-        <!-- ANALISIS BUFFER -->
-
         <div class="side-title">ANALISIS SPASIAL</div>
 
         <label for="bufferRadius">Radius Buffer (Meter)</label>
+        <input type="number" id="bufferRadius"
+            value="1000" min="100" max="50000">
 
-        <input
-            type="number"
-            id="bufferRadius"
-            value="1000"
-            min="100"
-            max="50000"
-        >
+        <div class="buffer-presets">
+            <button class="btn btn-light" data-radius="1000">1 km</button>
+            <button class="btn btn-light" data-radius="3000">3 km</button>
+            <button class="btn btn-light" data-radius="5000">5 km</button>
+        </div>
 
         <button id="bufferBtn" class="btn btn-primary full">
             Aktifkan Analisis Buffer
@@ -123,10 +108,7 @@
             Klik marker untuk memilih lokasi analisis.
         </p>
 
-        <label for="distanceSelect">
-            Pilih Objek Tujuan
-        </label>
-
+        <label for="distanceSelect">Pilih Objek Tujuan</label>
         <select id="distanceSelect">
             <option value="">Pilih objek tujuan</option>
         </select>
@@ -140,8 +122,6 @@
         </button>
 
         <hr>
-
-        <!-- EXPORT -->
 
         <div class="side-title">EXPORT LAPORAN</div>
 
@@ -159,20 +139,13 @@
 
     </aside>
 
-
     <!-- KONTEN UTAMA -->
-
     <section class="content">
 
         <section class="welcome">
-
             <div>
-                <span class="eyebrow">
-                    SISTEM INFORMASI GEOGRAFIS
-                </span>
-
+                <span class="eyebrow">SISTEM INFORMASI GEOGRAFIS</span>
                 <h2>Dashboard Persebaran Lokasi</h2>
-
                 <p>
                     Eksplorasi persebaran fasilitas pendidikan
                     dan objek pariwisata Kabupaten Minahasa Selatan.
@@ -183,12 +156,44 @@
                 <span></span>
                 Data GeoJSON
             </div>
-
         </section>
 
+        <!-- TENTANG WEBGIS -->
+        <section class="panel about-panel">
+            <div class="about-heading">
+                <div class="about-icon">GIS</div>
+                <div>
+                    <h3>Tentang WebGIS Minahasa Selatan</h3>
+                    <p>Sistem Informasi Geografis</p>
+                </div>
+            </div>
+
+            <p class="about-description">
+                WebGIS Minahasa Selatan merupakan sistem informasi
+                geografis yang menampilkan persebaran fasilitas
+                pendidikan dan objek pariwisata di Kabupaten
+                Minahasa Selatan. Melalui peta digital, pengguna
+                dapat melihat lokasi, mengetahui informasi objek,
+                serta melakukan pencarian dan analisis spasial.
+            </p>
+
+            <div class="about-features">
+                <div>
+                    <strong>01</strong>
+                    <span>Peta Persebaran</span>
+                </div>
+                <div>
+                    <strong>02</strong>
+                    <span>Informasi Objek</span>
+                </div>
+                <div>
+                    <strong>03</strong>
+                    <span>Analisis Spasial</span>
+                </div>
+            </div>
+        </section>
 
         <!-- STATISTIK -->
-
         <section class="stats-grid">
 
             <article class="stat-card">
@@ -217,9 +222,7 @@
 
         </section>
 
-
         <!-- GRAFIK -->
-
         <section class="charts-grid">
 
             <article class="panel chart-panel">
@@ -234,20 +237,16 @@
 
         </section>
 
-
         <!-- PETA -->
-
         <section class="panel map-panel">
 
             <div class="map-head">
-
                 <div>
                     <h3>Peta Interaktif</h3>
                     <p id="mapInfo">Memuat data peta...</p>
                 </div>
 
                 <div class="map-actions">
-
                     <span class="legend-chip">
                         <i class="dot blue-dot"></i>
                         Pendidikan
@@ -261,33 +260,25 @@
                     <button id="homeBtn" class="btn btn-outline">
                         Tampilan Awal
                     </button>
-
                 </div>
-
             </div>
 
             <div id="map"></div>
 
         </section>
 
-
-        <!-- TABEL DATA -->
-
+        <!-- TABEL -->
         <section class="panel table-panel">
 
             <div class="table-head">
-
                 <div>
                     <h3>Daftar Objek</h3>
                     <p id="tableInfo">Data lokasi</p>
                 </div>
-
             </div>
 
             <div class="table-wrap">
-
                 <table>
-
                     <thead>
                         <tr>
                             <th>Nama Objek</th>
@@ -303,13 +294,10 @@
                             <td colspan="5">Memuat data...</td>
                         </tr>
                     </tbody>
-
                 </table>
-
             </div>
 
         </section>
-
 
         <footer>
             WebGIS Kabupaten Minahasa Selatan
@@ -320,29 +308,19 @@
         </footer>
 
     </section>
-
 </main>
 
-
-<!-- LEAFLET JS -->
-
+<!-- JAVASCRIPT LIBRARY -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<!-- MARKER CLUSTER -->
 
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
-<!-- TURF JS -->
-
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-
-<!-- CHART JS -->
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-<!-- JAVASCRIPT UTAMA -->
-
-<script src="js/script.js"></script>
+<!-- SCRIPT UTAMA -->
+<script src="./js/script.js"></script>
 
 </body>
 </html>
