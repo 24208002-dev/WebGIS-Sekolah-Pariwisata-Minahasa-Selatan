@@ -1,8 +1,4 @@
 
-/* =================================
-   WEBGIS MINAHASA SELATAN
-================================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -42,15 +38,8 @@ body {
     padding: 12px;
 }
 
-.brand h1 {
-    font-size: 18px;
-}
-
-.brand p {
-    margin-top: 4px;
-    color: #c4d8d1;
-    font-size: 12px;
-}
+.brand h1 { font-size: 18px; }
+.brand p { margin-top: 4px; color: #c4d8d1; font-size: 12px; }
 
 /* LAYOUT */
 
@@ -227,11 +216,9 @@ body {
     margin-bottom: 12px;
 }
 
-/* ABOUT WEBGIS */
+/* ABOUT */
 
-.about-panel {
-    padding: 20px;
-}
+.about-panel { padding: 20px; }
 
 .about-heading {
     display: flex;
@@ -248,14 +235,8 @@ body {
     font-weight: 900;
 }
 
-.about-heading h3 {
-    margin: 0 0 5px;
-}
-
-.about-heading p {
-    font-size: 11px;
-    color: #82918a;
-}
+.about-heading h3 { margin: 0 0 5px; }
+.about-heading p { font-size: 11px; color: #82918a; }
 
 .about-description {
     color: #64766e;
@@ -288,7 +269,7 @@ body {
     font-size: 11px;
 }
 
-/* STATISTICS */
+/* STATISTIK */
 
 .stats-grid {
     display: grid;
@@ -297,15 +278,8 @@ body {
     margin-bottom: 15px;
 }
 
-.stat-card {
-    padding: 17px;
-}
-
-.stat-card span {
-    display: block;
-    color: #71817b;
-    font-size: 11px;
-}
+.stat-card { padding: 17px; }
+.stat-card span { display: block; color: #71817b; font-size: 11px; }
 
 .stat-card strong {
     display: block;
@@ -314,24 +288,12 @@ body {
     color: #176b55;
 }
 
-.stat-card small {
-    font-size: 10px;
-    color: #98a59f;
-}
+.stat-card small { font-size: 10px; color: #98a59f; }
+.stat-card.blue strong { color: #2874c8; }
+.stat-card.orange strong { color: #e47b27; }
+.stat-card.purple strong { color: #8563b8; }
 
-.stat-card.blue strong {
-    color: #2874c8;
-}
-
-.stat-card.orange strong {
-    color: #e47b27;
-}
-
-.stat-card.purple strong {
-    color: #8563b8;
-}
-
-/* CHART */
+/* GRAFIK */
 
 .charts-grid {
     display: grid;
@@ -340,15 +302,10 @@ body {
     margin-bottom: 15px;
 }
 
-.chart-panel {
-    height: 230px;
-}
+.chart-panel { height: 230px; }
+.chart-panel canvas { max-height: 165px; }
 
-.chart-panel canvas {
-    max-height: 165px;
-}
-
-/* MAP */
+/* PETA */
 
 .map-head,
 .table-head {
@@ -368,14 +325,11 @@ body {
 .map-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
-.legend-chip {
-    font-size: 11px;
-    color: #61716a;
-}
+.legend-chip { font-size: 11px; color: #61716a; }
 
 .dot {
     width: 9px;
@@ -385,13 +339,8 @@ body {
     margin-right: 5px;
 }
 
-.blue-dot {
-    background: #2874c8;
-}
-
-.orange-dot {
-    background: #ed8732;
-}
+.blue-dot { background: #2874c8; }
+.orange-dot { background: #ed8732; }
 
 #map {
     height: 570px;
@@ -401,16 +350,10 @@ body {
     z-index: 1;
 }
 
-.leaflet-container {
-    font-family: Arial, sans-serif;
-}
+.leaflet-container { font-family: Arial, sans-serif; }
+.leaflet-popup-content { line-height: 1.7; font-size: 12px; }
 
-.leaflet-popup-content {
-    line-height: 1.7;
-    font-size: 12px;
-}
-
-/* OBJECT POPUP */
+/* INFORMASI POPUP */
 
 .object-popup {
     min-width: 220px;
@@ -470,11 +413,9 @@ body {
     font-size: 10px;
 }
 
-/* TABLE */
+/* TABEL */
 
-.table-wrap {
-    overflow-x: auto;
-}
+.table-wrap { overflow-x: auto; }
 
 table {
     width: 100%;
@@ -482,8 +423,7 @@ table {
     font-size: 12px;
 }
 
-th,
-td {
+th, td {
     text-align: left;
     padding: 11px 9px;
     border-bottom: 1px solid #edf1ef;
@@ -497,9 +437,7 @@ th {
     letter-spacing: .5px;
 }
 
-tbody tr:hover {
-    background: #f4f8f6;
-}
+tbody tr:hover { background: #f4f8f6; }
 
 .tag {
     padding: 4px 7px;
@@ -527,7 +465,7 @@ tbody tr:hover {
     cursor: pointer;
 }
 
-/* ANALYSIS */
+/* ANALISIS */
 
 .result-box {
     font-size: 11px;
@@ -550,13 +488,8 @@ tbody tr:hover {
     box-shadow: 0 1px 5px #0008;
 }
 
-.marker-pendidikan {
-    background: #2874c8;
-}
-
-.marker-pariwisata {
-    background: #ed8732;
-}
+.marker-pendidikan { background: #2874c8; }
+.marker-pariwisata { background: #ed8732; }
 
 .leaflet-tooltip.object-label {
     background: white;
@@ -578,11 +511,9 @@ tbody tr:hover {
     border-left: 3px solid #ed8732;
 }
 
-.leaflet-tooltip.object-label:before {
-    display: none;
-}
+.leaflet-tooltip.object-label:before { display: none; }
 
-/* CLUSTER */
+/* MARKER CLUSTER */
 
 .cluster-small,
 .cluster-medium,
@@ -629,16 +560,73 @@ footer {
     line-height: 1.8;
 }
 
+/* =================================
+   FULLSCREEN PETA
+================================= */
+
+.map-panel:fullscreen {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    margin: 0;
+    border-radius: 0;
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-panel:fullscreen .map-head {
+    flex-shrink: 0;
+}
+
+.map-panel:fullscreen #map {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+}
+
+.map-panel:fullscreen .map-actions {
+    gap: 8px;
+}
+
+.map-panel:fullscreen .leaflet-control-container {
+    z-index: 1000;
+}
+
+/* FALLBACK FULLSCREEN */
+
+.map-panel.map-fullscreen-fallback {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 15px;
+    border-radius: 0;
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-panel.map-fullscreen-fallback .map-head {
+    flex-shrink: 0;
+}
+
+.map-panel.map-fullscreen-fallback #map {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+body.map-lock { overflow: hidden; }
+
 /* RESPONSIVE */
 
 @media(max-width: 1000px) {
-    .layout {
-        grid-template-columns: 240px 1fr;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .layout { grid-template-columns: 240px 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media(max-width: 720px) {
@@ -647,26 +635,17 @@ footer {
         min-height: 72px;
     }
 
-    .brand h1 {
-        font-size: 14px;
-    }
+    .brand h1 { font-size: 14px; }
+    .brand p { font-size: 10px; }
 
-    .brand p {
-        font-size: 10px;
-    }
-
-    .layout {
-        display: block;
-    }
+    .layout { display: block; }
 
     .sidebar {
         border-right: 0;
         border-bottom: 1px solid #e1e9e6;
     }
 
-    .content {
-        padding: 14px;
-    }
+    .content { padding: 14px; }
 
     .welcome {
         align-items: flex-start;
@@ -674,17 +653,10 @@ footer {
         flex-direction: column;
     }
 
-    .welcome h2 {
-        font-size: 21px;
-    }
+    .welcome h2 { font-size: 21px; }
 
-    .charts-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .chart-panel {
-        height: 220px;
-    }
+    .charts-grid { grid-template-columns: 1fr; }
+    .chart-panel { height: 220px; }
 
     .map-head {
         align-items: flex-start;
@@ -692,32 +664,25 @@ footer {
         gap: 10px;
     }
 
-    #map {
-        height: 440px;
+    #map { height: 440px; }
+
+    .stats-grid { gap: 8px; }
+    .stat-card { padding: 12px; }
+    .stat-card strong { font-size: 24px; }
+    .map-actions { gap: 8px; }
+
+    .about-features { grid-template-columns: 1fr; }
+
+    .table-wrap table { min-width: 650px; }
+
+    .map-panel:fullscreen,
+    .map-panel.map-fullscreen-fallback {
+        padding: 8px;
     }
 
-    .stats-grid {
-        gap: 8px;
-    }
-
-    .stat-card {
-        padding: 12px;
-    }
-
-    .stat-card strong {
-        font-size: 24px;
-    }
-
-    .map-actions {
-        gap: 8px;
-    }
-
-    .about-features {
-        grid-template-columns: 1fr;
-    }
-
-    .table-wrap table {
-        min-width: 650px;
+    .map-panel:fullscreen .map-actions,
+    .map-panel.map-fullscreen-fallback .map-actions {
+        width: 100%;
     }
 }
 
@@ -731,19 +696,8 @@ footer {
         display: none !important;
     }
 
-    .layout {
-        display: block;
-    }
-
-    .content {
-        padding: 0;
-    }
-
-    #map {
-        height: 500px;
-    }
-
-    body {
-        background: white;
-    }
+    .layout { display: block; }
+    .content { padding: 0; }
+    #map { height: 500px; }
+    body { background: white; }
 }
