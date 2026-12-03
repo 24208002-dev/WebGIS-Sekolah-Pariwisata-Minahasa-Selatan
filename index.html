@@ -4,12 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WebGIS Persebaran Pendidikan dan Pariwisata Kabupaten Minahasa Selatan">
+
     <title>WebGIS Minahasa Selatan</title>
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <meta name="description" content="WebGIS Persebaran Pendidikan dan Pariwisata Kabupaten Minahasa Selatan">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -23,17 +31,22 @@
             <p>Persebaran Pendidikan dan Pariwisata</p>
         </div>
     </div>
-    <button id="printBtn" class="btn btn-light">Cetak / PDF</button>
+
+    <button id="printBtn" class="btn btn-light">
+        Cetak / PDF
+    </button>
 </header>
 
 <main class="layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="side-title">PENCARIAN DAN FILTER</div>
 
         <label for="searchInput">Cari Nama Objek</label>
-        <input type="search" id="searchInput" placeholder="Cari sekolah atau wisata...">
+        <input type="search" id="searchInput"
+               placeholder="Cari sekolah atau wisata...">
 
         <label for="categoryFilter">Kategori</label>
         <select id="categoryFilter">
@@ -52,7 +65,9 @@
             <option value="Semua">Semua Subkategori</option>
         </select>
 
-        <button id="resetBtn" class="btn btn-outline full">Reset Filter</button>
+        <button id="resetBtn" class="btn btn-outline full">
+            Reset Filter
+        </button>
 
         <hr>
 
@@ -66,7 +81,7 @@
         </select>
 
         <div id="themeLegend" class="result-box">
-            Warna menunjukkan jumlah objek pada setiap kecamatan.
+            Warna menunjukkan jumlah objek setiap kecamatan.
         </div>
 
         <hr>
@@ -74,7 +89,8 @@
         <div class="side-title">ANALISIS SPASIAL</div>
 
         <label for="bufferRadius">Radius Buffer (Meter)</label>
-        <input type="number" id="bufferRadius" value="1000" min="100" max="50000">
+        <input type="number" id="bufferRadius"
+               value="1000" min="100" max="50000">
 
         <div class="buffer-presets">
             <button class="btn btn-light" data-radius="1000">1 km</button>
@@ -107,21 +123,32 @@
 
         <div class="side-title">EXPORT LAPORAN</div>
 
-        <button id="exportCsvBtn" class="btn btn-outline full">Export Data CSV</button>
-        <button id="exportStatsBtn" class="btn btn-outline full">Export Statistik Kecamatan</button>
-        <button id="exportGeoBtn" class="btn btn-outline full">Export GeoJSON</button>
+        <button id="exportCsvBtn" class="btn btn-outline full">
+            Export Data CSV
+        </button>
+
+        <button id="exportStatsBtn" class="btn btn-outline full">
+            Export Statistik Kecamatan
+        </button>
+
+        <button id="exportGeoBtn" class="btn btn-outline full">
+            Export GeoJSON
+        </button>
 
     </aside>
 
+    <!-- KONTEN -->
     <section class="content">
 
         <section class="welcome">
             <div>
                 <span class="eyebrow">SISTEM INFORMASI GEOGRAFIS</span>
+
                 <h2>Dashboard Persebaran Lokasi</h2>
+
                 <p>
-                    Eksplorasi persebaran fasilitas pendidikan dan objek
-                    pariwisata Kabupaten Minahasa Selatan.
+                    Eksplorasi persebaran fasilitas pendidikan dan
+                    objek pariwisata Kabupaten Minahasa Selatan.
                 </p>
             </div>
 
@@ -132,8 +159,10 @@
 
         <!-- TENTANG WEBGIS -->
         <section class="panel about-panel">
+
             <div class="about-heading">
                 <div class="about-icon">GIS</div>
+
                 <div>
                     <h3>Tentang WebGIS Minahasa Selatan</h3>
                     <p>Sistem Informasi Geografis</p>
@@ -141,22 +170,36 @@
             </div>
 
             <p class="about-description">
-                WebGIS Minahasa Selatan merupakan sistem informasi geografis
-                yang menampilkan persebaran fasilitas pendidikan dan objek
-                pariwisata di Kabupaten Minahasa Selatan. Pengguna dapat
-                melihat lokasi, memperoleh informasi objek, melakukan
-                pencarian, serta analisis spasial melalui peta digital.
+                WebGIS Minahasa Selatan merupakan sistem informasi
+                geografis yang menampilkan persebaran fasilitas
+                pendidikan dan objek pariwisata di Kabupaten
+                Minahasa Selatan. Pengguna dapat melihat lokasi,
+                memperoleh informasi objek, melakukan pencarian,
+                serta analisis spasial melalui peta digital.
             </p>
 
             <div class="about-features">
-                <div><strong>01</strong><span>Peta Persebaran</span></div>
-                <div><strong>02</strong><span>Informasi Objek</span></div>
-                <div><strong>03</strong><span>Analisis Spasial</span></div>
+                <div>
+                    <strong>01</strong>
+                    <span>Peta Persebaran</span>
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    <span>Informasi Objek</span>
+                </div>
+
+                <div>
+                    <strong>03</strong>
+                    <span>Analisis Spasial</span>
+                </div>
             </div>
+
         </section>
 
         <!-- STATISTIK -->
         <section class="stats-grid">
+
             <article class="stat-card">
                 <span>Total Objek</span>
                 <strong id="totalData">0</strong>
@@ -180,10 +223,12 @@
                 <strong id="totalKecamatan">0</strong>
                 <small>Wilayah kecamatan</small>
             </article>
+
         </section>
 
         <!-- GRAFIK -->
         <section class="charts-grid">
+
             <article class="panel chart-panel">
                 <h3>Komposisi Kategori</h3>
                 <canvas id="categoryChart"></canvas>
@@ -193,34 +238,43 @@
                 <h3>Jumlah Objek per Kecamatan</h3>
                 <canvas id="districtChart"></canvas>
             </article>
+
         </section>
 
         <!-- PETA -->
         <section class="panel map-panel" id="mapPanel">
 
             <div class="map-head">
+
                 <div>
                     <h3>Peta Interaktif</h3>
                     <p id="mapInfo">Memuat data peta...</p>
                 </div>
 
                 <div class="map-actions">
+
                     <span class="legend-chip">
-                        <i class="dot blue-dot"></i> Pendidikan
+                        <i class="dot blue-dot"></i>
+                        Pendidikan
                     </span>
 
                     <span class="legend-chip">
-                        <i class="dot orange-dot"></i> Pariwisata
+                        <i class="dot orange-dot"></i>
+                        Pariwisata
                     </span>
 
-                    <button id="fullscreenBtn" class="btn btn-primary">
+                    <button id="fullscreenBtn"
+                            class="btn btn-primary">
                         ⛶ Full Screen
                     </button>
 
-                    <button id="homeBtn" class="btn btn-outline">
+                    <button id="homeBtn"
+                            class="btn btn-outline">
                         Tampilan Awal
                     </button>
+
                 </div>
+
             </div>
 
             <div id="map"></div>
@@ -229,6 +283,7 @@
 
         <!-- TABEL -->
         <section class="panel table-panel">
+
             <div class="table-head">
                 <div>
                     <h3>Daftar Objek</h3>
@@ -237,6 +292,7 @@
             </div>
 
             <div class="table-wrap">
+
                 <table>
                     <thead>
                         <tr>
@@ -247,11 +303,16 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
+
                     <tbody id="objectTable">
-                        <tr><td colspan="5">Memuat data...</td></tr>
+                        <tr>
+                            <td colspan="5">Memuat data...</td>
+                        </tr>
                     </tbody>
                 </table>
+
             </div>
+
         </section>
 
         <footer>
@@ -261,12 +322,17 @@
         </footer>
 
     </section>
+
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
 <script src="js/script.js"></script>
 
 </body>
