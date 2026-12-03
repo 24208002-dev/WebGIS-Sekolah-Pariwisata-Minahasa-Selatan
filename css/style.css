@@ -90,13 +90,6 @@ body {
     margin: 20px 0;
 }
 
-.hint {
-    font-size: 11px;
-    color: #71817b;
-    line-height: 1.5;
-    margin-top: 8px;
-}
-
 /* BUTTON */
 
 .btn {
@@ -144,6 +137,13 @@ body {
 .buffer-presets .btn {
     flex: 1;
     padding: 8px 5px;
+}
+
+.hint {
+    font-size: 11px;
+    color: #71817b;
+    line-height: 1.5;
+    margin-top: 8px;
 }
 
 /* CONTENT */
@@ -353,7 +353,7 @@ body {
 .leaflet-container { font-family: Arial, sans-serif; }
 .leaflet-popup-content { line-height: 1.7; font-size: 12px; }
 
-/* INFORMASI POPUP */
+/* POPUP */
 
 .object-popup {
     min-width: 220px;
@@ -513,7 +513,7 @@ tbody tr:hover { background: #f4f8f6; }
 
 .leaflet-tooltip.object-label:before { display: none; }
 
-/* MARKER CLUSTER */
+/* CLUSTER */
 
 .cluster-small,
 .cluster-medium,
@@ -560,17 +560,18 @@ footer {
     line-height: 1.8;
 }
 
-/* =================================
-   FULLSCREEN PETA
-================================= */
+/* =========================================
+   FULLSCREEN ASLI
+========================================= */
 
 .map-panel:fullscreen {
     width: 100%;
     height: 100%;
-    padding: 15px;
+    max-height: 100%;
     margin: 0;
+    padding: 15px;
     border-radius: 0;
-    background: white;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
 }
@@ -581,33 +582,35 @@ footer {
 
 .map-panel:fullscreen #map {
     flex: 1;
+    width: 100%;
     height: auto;
     min-height: 0;
-    width: 100%;
 }
 
-.map-panel:fullscreen .map-actions {
-    gap: 8px;
-}
-
-.map-panel:fullscreen .leaflet-control-container {
-    z-index: 1000;
-}
-
-/* FALLBACK FULLSCREEN */
+/* =========================================
+   FULLSCREEN ALTERNATIF
+========================================= */
 
 .map-panel.map-fullscreen-fallback {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    width: 100%;
-    height: 100vh;
-    margin: 0;
-    padding: 15px;
-    border-radius: 0;
-    background: white;
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 15px !important;
+
+    z-index: 999999 !important;
+    background: #ffffff;
+
+    border-radius: 0 !important;
+
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .map-panel.map-fullscreen-fallback .map-head {
@@ -616,11 +619,21 @@ footer {
 
 .map-panel.map-fullscreen-fallback #map {
     flex: 1;
+    width: 100%;
     height: auto;
     min-height: 0;
 }
 
-body.map-lock { overflow: hidden; }
+body.map-lock {
+    overflow: hidden !important;
+}
+
+/* KONTROL PETA */
+
+.map-panel:fullscreen .leaflet-control-container,
+.map-panel.map-fullscreen-fallback .leaflet-control-container {
+    z-index: 1000;
+}
 
 /* RESPONSIVE */
 
@@ -630,6 +643,7 @@ body.map-lock { overflow: hidden; }
 }
 
 @media(max-width: 720px) {
+
     .topbar {
         padding: 14px;
         min-height: 72px;
@@ -669,7 +683,6 @@ body.map-lock { overflow: hidden; }
     .stats-grid { gap: 8px; }
     .stat-card { padding: 12px; }
     .stat-card strong { font-size: 24px; }
-    .map-actions { gap: 8px; }
 
     .about-features { grid-template-columns: 1fr; }
 
@@ -677,16 +690,11 @@ body.map-lock { overflow: hidden; }
 
     .map-panel:fullscreen,
     .map-panel.map-fullscreen-fallback {
-        padding: 8px;
-    }
-
-    .map-panel:fullscreen .map-actions,
-    .map-panel.map-fullscreen-fallback .map-actions {
-        width: 100%;
+        padding: 8px !important;
     }
 }
 
-/* PRINT */
+/* CETAK */
 
 @media print {
     .sidebar,
